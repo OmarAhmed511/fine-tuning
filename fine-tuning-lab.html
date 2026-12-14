@@ -4,90 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>شاهد الضبط الدقيق يعمل أمامك — مشروع عملي تفاعلي</title>
-<style>
-:root{
-  --bg:#070b1a; --bg2:#0b1026; --card:#101736; --card2:#161e42;
-  --line:#26306b; --txt:#eef0ff; --mut:#9aa6d8;
-  --vio:#8b5cf6; --cy:#22d3ee; --pk:#f472b6; --am:#fbbf24; --gr:#34d399; --rd:#fb7185;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85;overflow-x:hidden}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-nav{position:sticky;top:0;z-index:50;background:rgba(7,11,26,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:8px;align-items:center;padding:10px 18px;flex-wrap:wrap}
-nav .logo{font-weight:800;font-size:18px;background:linear-gradient(90deg,var(--cy),var(--vio),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:10px}
-nav a.nl{color:var(--mut);font-size:14.5px;padding:5px 12px;border-radius:20px;transition:.25s}
-nav a.nl:hover{color:#fff;background:var(--card2)}
-header.hero{position:relative;text-align:center;padding:54px 16px 26px;overflow:hidden}
-#net3d{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
-.hero-in{position:relative;z-index:2}
-.term{display:inline-block;direction:ltr;font-family:Consolas,monospace;font-weight:700;font-size:15px;color:#0b1026;background:linear-gradient(90deg,var(--cy),var(--gr));padding:3px 18px;border-radius:30px;margin-bottom:14px;letter-spacing:.5px}
-h1.big{font-size:clamp(34px,6.4vw,60px);font-weight:900;line-height:1.3;background:linear-gradient(90deg,#fff,var(--cy) 45%,var(--vio) 75%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.sub{color:var(--mut);font-size:clamp(16px,2.4vw,20px);max-width:720px;margin:14px auto 0}
-.hero .who{margin-top:14px;color:#c6cdf5;font-size:15px}
-.btn{border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;padding:11px 28px;border-radius:30px;transition:.25s;color:#fff;background:linear-gradient(90deg,var(--vio),var(--pk));box-shadow:0 8px 24px rgba(139,92,246,.35)}
-.btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;border:1px solid var(--cy);color:var(--cy);box-shadow:none}
-.btn:disabled{opacity:.45;cursor:default;transform:none}
-section{padding:46px 0 6px}
-.sec-t{font-size:clamp(23px,3.8vw,32px);font-weight:800;margin-bottom:6px}
-.sec-d{color:var(--mut);margin-bottom:20px;max-width:800px;font-size:16.5px}
-.panel{background:linear-gradient(165deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.bar-wrap{height:10px;background:#05081a;border:1px solid var(--line);border-radius:8px;overflow:hidden;direction:ltr;margin-bottom:16px}
-.bar-wrap i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vio),var(--pk));transition:width .6s}
-.demo-grid{display:grid;grid-template-columns:300px 1fr;gap:18px}
-@media(max-width:820px){.demo-grid{grid-template-columns:1fr}}
-.explain h3{font-size:21px;margin:8px 0 6px}
-.explain p{color:var(--mut);font-size:16px}
-.stage{background:#05081a;border:1px solid var(--line);border-radius:18px;padding:18px;min-height:300px;position:relative;overflow:hidden}
-.stage .cap{font-size:13px;color:var(--cy);margin-bottom:10px}
-.navrow{display:flex;gap:10px;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
-.dots{display:flex;gap:7px;justify-content:center;margin-top:14px}
-.dots i{width:11px;height:11px;border-radius:50%;background:var(--card2);border:1px solid var(--line);cursor:pointer;transition:.25s}
-.dots i.on{background:var(--pk);transform:scale(1.25)}
-.wgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;direction:ltr;max-width:340px;margin:6px auto}
-.wcell{aspect-ratio:1;border-radius:7px;background:#1b2444;transition:background .45s,transform .45s}
-.big-num{text-align:center;font-size:44px;font-weight:900;direction:ltr;background:linear-gradient(90deg,var(--cy),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
-.mini{text-align:center;color:var(--mut);font-size:14px}
-.qa{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin:9px 0;font-size:15.5px}
-.qa b{color:#fff}
-.qa .lbl{font-size:12.5px;color:var(--cy);display:block}
-.ans-messy{color:#f3b8c6;font-size:15px;background:rgba(251,113,133,.08);border:1px dashed var(--rd);border-radius:14px;padding:12px 15px}
-.ans-good{color:#c9f5e3;font-size:15px;background:rgba(52,211,153,.09);border:1px solid var(--gr);border-radius:14px;padding:12px 15px}
-.meter{margin:12px 0}
-.meter .ml{display:flex;justify-content:space-between;font-size:15px;color:#c6cdf5}
-.meter .mb{height:18px;background:#05081a;border:1px solid var(--line);border-radius:10px;overflow:hidden;direction:ltr}
-.meter .mb i{display:block;height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.8,.3,1)}
-.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.mission{background:linear-gradient(160deg,var(--card),var(--bg2));border:1.5px solid var(--line);border-radius:18px;padding:19px;transition:.3s}
-.mission:hover{transform:translateY(-3px);border-color:var(--vio)}
-.mission.done{border-color:var(--gr)}
-.mission h3{font-size:18px;margin-bottom:5px}
-.mission p{color:var(--mut);font-size:15px;margin-bottom:12px}
-.mission .res{font-size:14.5px;margin-top:11px;color:#fff;display:none;background:#05081a;border:1px solid var(--line);border-radius:12px;padding:10px 13px}
-.mission .st{font-size:13px;color:var(--mut)}
-.mission.done .st{color:var(--gr);font-weight:700}
-.score-line{text-align:center;font-size:18px;font-weight:800;margin-top:18px;color:#fff}
-.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.seg button{font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--mut);padding:8px 18px;border-radius:24px;font-size:15px;transition:.25s}
-.seg button.on{background:linear-gradient(90deg,var(--vio),var(--pk));color:#fff;border-color:transparent;font-weight:700}
-.chat{background:#05081a;border:1px solid var(--line);border-radius:18px;padding:18px;min-height:190px}
-.msg{max-width:88%;padding:11px 15px;border-radius:16px;margin:9px 0;font-size:15.5px;white-space:pre-wrap}
-.msg.q{background:var(--card2);margin-inline-start:auto}
-.msg.a{background:linear-gradient(150deg,rgba(139,92,246,.25),rgba(34,211,238,.14));border:1px solid var(--line)}
-.msg .who{font-size:12px;color:var(--cy);display:block;margin-bottom:3px}
-footer{margin-top:54px;border-top:1px solid var(--line);padding:24px 0 38px;text-align:center;color:var(--mut);font-size:14.5px}
-.reveal{opacity:0;transform:translateY(20px);transition:.7s}
-.reveal.vis{opacity:1;transform:none}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav><div class="wrap">
-  <span class="logo">مختبر الضبط الدقيق</span>
-  <a class="nl" href="#demo">شاهد بنفسك</a>
-  <a class="nl" href="#lab">المختبر</a>
-  <a class="nl" href="#ba">قبل وبعد</a>
+  <div class="brand"><span class="mark">ض</span><span class="bt"><b>مختبر الضبط الدقيق</b><span>مشروع عملي تفاعلي — ويب 4</span></span></div>
+  <div class="nav-links">
+    <a class="nl" href="#demo">شاهد بنفسك</a>
+    <a class="nl" href="#lab">المختبر</a>
+    <a class="nl" href="#ba">قبل وبعد</a>
+  </div>
+  <span class="ai-badge">مبني بالذكاء الاصطناعي</span>
 </div></nav>
 
 <header class="hero">
@@ -154,7 +81,7 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding:24px 0 38px;text
   <div class="panel" style="margin-top:18px">
     <div class="cap" style="color:var(--cy);font-size:13.5px;margin-bottom:8px">شاشة المختبر</div>
     <div class="wgrid" id="labGrid"></div>
-    <div class="meter"><div class="ml"><span>الخطأ — كلما انخفض كان أفضل</span><span id="labLossV">2.40</span></div><div class="mb"><i id="labLoss" style="background:linear-gradient(90deg,var(--rd),var(--am))"></i></div></div>
+    <div class="meter"><div class="ml"><span>الخطأ — كلما انخفض كان أفضل</span><span id="labLossV">92%</span></div><div class="mb"><i id="labLoss" style="background:linear-gradient(90deg,var(--rd),var(--am))"></i></div></div>
     <div class="meter"><div class="ml"><span>الدقة — كلما ارتفعت كان أفضل</span><span id="labAccV">31%</span></div><div class="mb"><i id="labAcc" style="background:linear-gradient(90deg,var(--gr),var(--cy))"></i></div></div>
     <p class="score-line" id="scoreLine">أنجزت 0 من 3 مهام</p>
   </div>
@@ -176,171 +103,11 @@ footer{margin-top:54px;border-top:1px solid var(--line);padding:24px 0 38px;text
 </section>
 
 </div>
-<footer>
-  مشروع عملي تفاعلي عن الضبط الدقيق — إعداد: عمر أحمد — ويب 4
-</footer>
+<footer><div class="wrap foot">
+  <div class="fr"><b>مختبر الضبط الدقيق</b><span>إعداد الطالب: عمر أحمد — إشراف: م. عبد الله الحاج عمر — مادة ويب 4</span></div>
+  <div class="fl"><span class="ai-badge">هذا الموقع مبني بالذكاء الاصطناعي</span><span>اضغط. درّب. وشاهد النتيجة بنفسك.</span></div>
+</div></footer>
 
-<script>
-/* شبكة ثلاثية الأبعاد في الخلفية */
-(function(){
-  const cv=document.getElementById('net3d'),ctx=cv.getContext('2d');
-  let W,H,mx=0;
-  function size(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;}
-  size();addEventListener('resize',size);
-  const layers=[5,8,8,6,4],nodes=[];
-  layers.forEach((n,li)=>{for(let i=0;i<n;i++)nodes.push({l:li,i,n});});
-  let t=0;addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);});
-  function frame(){
-    t+=0.006;ctx.clearRect(0,0,W,H);
-    const cx=W/2,cy=H/2,sp=Math.min(W,H)*0.34;
-    const pos=nodes.map(n=>{
-      const x0=(n.l/(layers.length-1)-.5)*2, y0=(n.i/(n.n-1)-.5)*1.4, z0=Math.sin(t*1.4+n.l*1.7+n.i)*0.55;
-      const ry=t+mx*0.9;
-      let x=x0*Math.cos(ry)-z0*Math.sin(ry), z=x0*Math.sin(ry)+z0*Math.cos(ry);
-      const s=1/(1+z*0.28);
-      return {x:cx+x*sp*s,y:cy+y0*sp*s,s,l:n.l};
-    });
-    ctx.lineWidth=devicePixelRatio*0.7;
-    for(let a=0;a<pos.length;a++)for(let b=0;b<pos.length;b++)
-      if(pos[b].l===pos[a].l+1){ctx.strokeStyle='rgba(139,92,246,0.13)';ctx.beginPath();ctx.moveTo(pos[a].x,pos[a].y);ctx.lineTo(pos[b].x,pos[b].y);ctx.stroke();}
-    const cols=['#22d3ee','#8b5cf6','#f472b6','#34d399','#fbbf24'];
-    pos.forEach(p=>{const r=(5+3*p.s)*devicePixelRatio;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle=cols[p.l];ctx.shadowColor=cols[p.l];ctx.shadowBlur=13*devicePixelRatio;ctx.fill();ctx.shadowBlur=0;});
-    requestAnimationFrame(frame);
-  } frame();
-})();
-
-/* ===== العرض خطوة بخطوة ===== */
-const $=id=>document.getElementById(id);
-function wgridHTML(n){let h='';for(let i=0;i<n;i++)h+='<div class="wcell"></div>';return h;}
-function paintCells(container,progress,bad){
-  container.querySelectorAll('.wcell').forEach((c,i)=>{
-    const seed=Math.abs(Math.sin(i*12.9898)*43758.5453)%1;
-    const hue=bad?350:258+Math.sin(i*0.7+progress*3)*30;
-    const li=18+seed*progress*(bad?26:45);
-    c.style.background=`hsl(${hue},${bad?45:75}%,${li}%)`;
-    c.style.transform=`scale(${0.82+progress*0.18})`;
-  });
-}
-const STEPS=[
- {term:'Pre-trained Model',title:'الخطوة الأولى: نموذج جاهز عام',
-  text:'نموذج جاهز يعرف الكثير، لكنه لا يتقن مهمتنا بعد.',
-  stage:`<div class="cap">يجرب الإجابة</div>
-         <div class="qa"><span class="lbl">السؤال</span>زبون: اشتريت سماعة قبل أسبوع وتوقفت عن العمل، ما الحل؟</div>
-         <div class="ans-messy">إجابته الآن: طويلة وعامة ومترددة، بلا خطوة واحدة واضحة.</div>
-         <p class="mini" style="margin-top:12px">المشكلة: غير متخصص.</p>`},
- {term:'Training Data',title:'الخطوة الثانية: نجهّز أمثلة التدريب',
-  text:'أمثلة قليلة متقنة: سؤال، وجوابه المثالي.',
-  stage:`<div class="cap">من ملف التدريب</div>
-         <div class="qa"><span class="lbl">مثال أول</span><b>السؤال:</b> سماعتي توقفت عن العمل<br><b>الجواب المثالي:</b> الاستبدال مجاني ضمن الضمان — أرسل رقم الطلب واختر استبدالاً أو استرداداً.</div>
-         <div class="qa"><span class="lbl">مثال ثانٍ</span><b>السؤال:</b> متى يصل طلبي؟<br><b>الجواب المثالي:</b> طلبك في الطريق ويصلك خلال يومين — تتبّعه من الرابط المرسل إليك.</div>
-         <div class="qa"><span class="lbl">مثال ثالث</span><b>السؤال:</b> أريد إلغاء اشتراكي<br><b>الجواب المثالي:</b> تم — ألغي الاشتراك من حسابك وسيصلك تأكيد فوري، بلا أي رسوم.</div>`},
- {term:'Training — Epoch 1',title:'الخطوة الثالثة: يبدأ التدريب',
-  text:'يجيب، نقارن بالجواب المثالي، نحسب الخطأ، ونعدّل أوزانه قليلاً.',
-  stage:`<div class="cap">الأوزان تتعدّل الآن</div>
-         <div class="wgrid" data-wg>WG</div>
-         <div class="big-num" data-loss>2.40</div>
-         <p class="mini">قيمة الخطأ — هدفنا أن تنخفض</p>`},
- {term:'Epoch 2 — Epoch 3',title:'الخطوة الرابعة: نكرر الجولات',
-  text:'كل مرور كامل على الأمثلة اسمه جولة. والخطأ ينخفض أكثر مع كل جولة.',
-  stage:`<div class="cap">الجولة الثالثة</div>
-         <div class="wgrid" data-wg>WG</div>
-         <div class="big-num" data-loss>2.40</div>
-         <p class="mini">قيمة الخطأ — قارنها بالخطوة السابقة</p>`},
- {term:'Specialized Model',title:'الخطوة الخامسة: النموذج الجديد المتخصص',
-  text:'انتهى التدريب. نفس السؤال الأول — وإجابة جديدة.',
-  stage:`<div class="cap">السؤال نفسه بعد الضبط</div>
-         <div class="qa"><span class="lbl">السؤال</span>زبون: اشتريت سماعة قبل أسبوع وتوقفت عن العمل، ما الحل؟</div>
-         <div class="ans-good">إجابته الآن: الاستبدال مجاني ضمن الضمان. خطوتان: أرسل رقم الطلب، واختر استبدالاً أو استرداداً.</div>
-         <p class="mini" style="margin-top:12px">نفس النموذج — سلوك جديد.</p>`},
- {term:'Result',title:'الخطوة السادسة: النتيجة بالأرقام',
-  text:'انتهى. لم نبنِ نموذجاً جديداً — عدّلنا أرقامه فقط. قارن الرقمين.',
-  stage:`<div class="cap">الدقة قبل وبعد</div>
-         <div class="meter"><div class="ml"><span>قبل الضبط</span><span>31%</span></div><div class="mb"><i data-bar="31" style="background:linear-gradient(90deg,var(--rd),var(--am))"></i></div></div>
-         <div class="meter"><div class="ml"><span>بعد الضبط</span><span>94%</span></div><div class="mb"><i data-bar="94" style="background:linear-gradient(90deg,var(--gr),var(--cy))"></i></div></div>
-         <p class="mini" style="margin-top:14px">الآن دورك — المختبر بالأسفل.</p>`}
-];
-let cur=0,autoTimer=null,stepAnim=null;
-const dotsBox=$('dots');
-STEPS.forEach((s,i)=>{const d=document.createElement('i');d.onclick=()=>showStep(i);dotsBox.appendChild(d);});
-function showStep(i){
-  cur=Math.max(0,Math.min(STEPS.length-1,i));
-  const s=STEPS[cur];
-  $('stepTerm').textContent=s.term;$('stepTitle').textContent=s.title;$('stepText').textContent=s.text;
-  $('stage').innerHTML=s.stage.replace('WG',wgridHTML(48));
-  $('prog').style.width=((cur+1)/STEPS.length*100)+'%';
-  dotsBox.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===cur));
-  $('btnPrev').disabled=cur===0;$('btnNext').textContent=cur===STEPS.length-1?'انتهى العرض ✓':'التالي';
-  clearInterval(stepAnim);
-  const wg=$('stage').querySelector('[data-wg]'),lossEl=$('stage').querySelector('[data-loss]');
-  if(wg){
-    const target=cur===2?0.45:1, from=cur===2?2.40:1.10, to=cur===2?1.55:0.32;
-    let p=0.06;paintCells(wg,p,false);
-    stepAnim=setInterval(()=>{p+=0.045;if(p>=target){p=target;clearInterval(stepAnim);}
-      paintCells(wg,p,false);
-      if(lossEl)lossEl.textContent=(from+(to-from)*(p/target)).toFixed(2);
-    },90);
-  }
-  $('stage').querySelectorAll('[data-bar]').forEach(b=>{b.style.width='0';setTimeout(()=>b.style.width=b.dataset.bar+'%',80);});
-}
-$('btnNext').onclick=()=>{stopAuto();showStep(cur+1);};
-$('btnPrev').onclick=()=>{stopAuto();showStep(cur-1);};
-function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;$('btnAuto').textContent='تشغيل تلقائي';}}
-$('btnAuto').onclick=()=>{if(autoTimer){stopAuto();return;}$('btnAuto').textContent='إيقاف التشغيل';
-  autoTimer=setInterval(()=>{if(cur>=STEPS.length-1){stopAuto();return;}showStep(cur+1);},6000);};
-showStep(0);
-
-/* ===== المختبر ===== */
-const labGrid=$('labGrid');labGrid.innerHTML=wgridHTML(48);
-function setLab(loss,acc){$('labLoss').style.width=(loss/2.6*100)+'%';$('labLossV').textContent=loss.toFixed(2);
-  $('labAcc').style.width=acc+'%';$('labAccV').textContent=Math.round(acc)+'%';}
-setLab(2.40,31);
-let doneCount=0;const doneSet=new Set();
-function runMission(n,good){
-  const cells=labGrid;let p=0.05,loss=2.40;paintCells(cells,p,!good);
-  const iv=setInterval(()=>{p+=0.06;
-    loss=good?Math.max(0.30,2.40-p*2.2):Math.max(1.60,2.40-p*0.8);
-    const acc=good?Math.min(94,31+p*66):Math.min(52,31+p*22);
-    paintCells(cells,Math.min(p,1),!good);setLab(loss,acc);
-    if(p>=1){clearInterval(iv);
-      $('r'+n).style.display='block';
-      $('r'+n).textContent = n===1 ? 'الخطأ صار 0.30 والدقة 94% — أمثلة متقنة قليلة تكفي.'
-        : n===2 ? 'الدقة توقفت عند 52% — بيانات سيئة تعطي نموذجاً سيئاً.'
-        : 'الكامل: كل الأرقام وملف ضخم. الخفيف: أقل من 1% وملف صغير — ونتيجة قريبة.';
-      $('st'+n).textContent='أُنجزت ✓';
-      $('m'+n).classList.add('done');
-      if(!doneSet.has(n)){doneSet.add(n);doneCount++;}
-      $('scoreLine').textContent = doneCount===3 ? 'أنجزت المهام الثلاث كلها 🏆' : `أنجزت ${doneCount} من 3 مهام`;
-    }
-  },110);
-}
-document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>runMission(+b.dataset.run, b.dataset.run!=='2'));
-
-/* ===== قبل وبعد ===== */
-const SCEN=[
- {q:'زبون: اشتريت سماعة قبل أسبوع وتوقفت عن العمل، ما الحل؟',
-  b:'أهلاً بك. يؤسفنا سماع ذلك. تختلف سياسات الاستبدال من شركة لأخرى، وننصحك بمراجعة شروط الضمان والتواصل مع خدمة العملاء في أوقات العمل لمزيد من التفاصيل حول الإجراءات المتبعة...',
-  a:'أهلاً بك في دعمنا. سماعتك ضمن الضمان، والاستبدال مجاني. خطوتان: أرسل رقم الطلب، واختر استبدالاً أو استرداداً.'},
- {q:'لخّص هذه القضية القانونية الطويلة في سطرين',
-  b:'تتحدث الوثيقة عن نزاع تعاقدي بين طرفين حول التزامات معينة، وتتضمن مراسلات واتفاقات سابقة وآراء مختلفة حول تفسير بنود العقد ومسؤوليات كل طرف...',
-  a:'الخلاصة: نزاع تعاقدي — المدعي يطالب بفسخ العقد لعدم التسليم في الموعد.'},
- {q:'عميل يسأل: هل يتوفر الحذاء الرياضي مقاس 42 باللون الأسود؟',
-  b:'شكراً لتواصلك. لدينا تشكيلة واسعة بمقاسات وألوان متعددة، ويمكنك تصفح الموقع للاطلاع على المنتجات المتاحة حالياً...',
-  a:'أهلاً بك. نعم، المقاس 42 الأسود متوفر — بقيت ثلاث قطع. السعر 240 والتوصيل مجاني فوق 200.'}
-];
-let curS=0,curM='before';
-function segWire(id,attr,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset[attr]);});}
-function showChat(){
-  const s=SCEN[curS],ans=curM==='before'?s.b:s.a;
-  $('chatBox').innerHTML=`<div class="msg q"><span class="who">السؤال</span>${s.q}</div><div class="msg a"><span class="who">${curM==='before'?'النموذج قبل الضبط':'النموذج بعد الضبط'}</span><span id="typed"></span></div>`;
-  const el=$('typed');let i=0;const iv=setInterval(()=>{el.textContent=ans.slice(0,++i);if(i>=ans.length)clearInterval(iv);},9);
-}
-segWire('segScen','s',v=>{curS=+v;showChat();});
-segWire('segMode','m',v=>{curM=v;showChat();});
-showChat();
-
-/* ظهور الأقسام */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:0.06});
-document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
-</script>
+<script src="script.js"></script>
 </body>
 </html>
