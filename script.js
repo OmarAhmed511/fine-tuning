@@ -130,6 +130,12 @@ function runMission(n,good){
     }
   },110);
 }
+$('btnResetLab').onclick=()=>{
+  doneCount=0;doneSet.clear();
+  [1,2,3].forEach(n=>{$('m'+n).classList.remove('done');$('st'+n).textContent='لم تُنفَّذ بعد';$('r'+n).style.display='none';});
+  paintCells(labGrid,0.05,false);setLab(0.92,31);
+  $('scoreLine').textContent='أنجزت 0 من 3 مهام';
+};
 document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>runMission(+b.dataset.run, b.dataset.run!=='2'));
 
 /* ===== قبل وبعد ===== */
