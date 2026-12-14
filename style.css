@@ -111,3 +111,7 @@ footer{border-top:0;background:none;padding:20px 0 42px}
 .flinks a:hover{color:#fff;border-color:var(--vio);transform:translateY(-2px);box-shadow:0 8px 18px rgba(139,92,246,.4)}
 .foot-card .slogan{font-size:18px;font-weight:900;background:linear-gradient(90deg,var(--cy),var(--vio),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:640px){.foot-card{flex-direction:column;text-align:center}.foot-card .brand{justify-content:center}}
+
+/* الواجهة الرئيسية بكامل الشاشة */
+header.hero{min-height:calc(100svh - 63px);display:flex;align-items:center;justify-content:center;padding:40px 16px}
+nav a.nl{text-decoration:none}
