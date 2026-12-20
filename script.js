@@ -126,7 +126,7 @@ function runMission(n,good){
       $('st'+n).textContent='أُنجزت ✓';
       $('m'+n).classList.add('done');
       if(!doneSet.has(n)){doneSet.add(n);doneCount++;
-        fetch('api/save-result.php',{method:'POST',headers:{'Content-Type':'application/json'},
+        fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({mission:n,loss:Math.round(loss*100),accuracy:Math.round(good?94:52)})}).catch(()=>{});}
       $('scoreLine').textContent = doneCount===3 ? 'أنجزت المهام الثلاث كلها' : `أنجزت ${doneCount} من 3 مهام`;
     }
