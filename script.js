@@ -166,3 +166,15 @@ showChat();
 /* ظهور الأقسام */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:0.06});
 document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
+
+/* ===== اسأل القاعدة ===== */
+$('btnAsk').onclick=async()=>{
+  const q=$('askInput').value.trim(); if(!q) return;
+  const box=$('askBox'); box.style.display='block'; box.textContent='جارٍ البحث في قاعدة البيانات...';
+  try{
+    const r=await fetch('api.php?q='+encodeURIComponent(q));
+    const d=await r.json();
+    box.textContent=d.answer||'لم أجد جواباً.';
+  }catch(e){ box.textContent='القاعدة غير متصلة الآن. شغّل الموقع على خادم PHP مع SQL Server.'; }
+};
+$('askInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnAsk').click();});
