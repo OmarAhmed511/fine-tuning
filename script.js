@@ -140,33 +140,6 @@ $('btnResetLab').onclick=()=>{
 };
 document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>runMission(+b.dataset.run, b.dataset.run!=='2'));
 
-/* ===== قبل وبعد ===== */
-const SCEN=[
- {q:'زبون: اشتريت سماعة قبل أسبوع وتوقفت عن العمل، ما الحل؟',
-  b:'أهلاً بك. يؤسفنا سماع ذلك. تختلف سياسات الاستبدال من شركة لأخرى، وننصحك بمراجعة شروط الضمان والتواصل مع خدمة العملاء في أوقات العمل لمزيد من التفاصيل حول الإجراءات المتبعة...',
-  a:'أهلاً بك في دعمنا. سماعتك ضمن الضمان، والاستبدال مجاني. خطوتان: أرسل رقم الطلب، واختر استبدالاً أو استرداداً.'},
- {q:'لخّص هذه القضية القانونية الطويلة في سطرين',
-  b:'تتحدث الوثيقة عن نزاع تعاقدي بين طرفين حول التزامات معينة، وتتضمن مراسلات واتفاقات سابقة وآراء مختلفة حول تفسير بنود العقد ومسؤوليات كل طرف...',
-  a:'الخلاصة: نزاع تعاقدي — المدعي يطالب بفسخ العقد لعدم التسليم في الموعد.'},
- {q:'عميل يسأل: هل يتوفر الحذاء الرياضي مقاس 42 باللون الأسود؟',
-  b:'شكراً لتواصلك. لدينا تشكيلة واسعة بمقاسات وألوان متعددة، ويمكنك تصفح الموقع للاطلاع على المنتجات المتاحة حالياً...',
-  a:'أهلاً بك. نعم، المقاس 42 الأسود متوفر — بقيت ثلاث قطع. السعر 240 والتوصيل مجاني فوق 200.'}
-];
-let curS=0,curM='before';
-function segWire(id,attr,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset[attr]);});}
-function showChat(){
-  const s=SCEN[curS],ans=curM==='before'?s.b:s.a;
-  $('chatBox').innerHTML=`<div class="msg q"><span class="who">السؤال</span>${s.q}</div><div class="msg a"><span class="who">${curM==='before'?'النموذج قبل الضبط':'النموذج بعد الضبط'}</span><span id="typed"></span></div>`;
-  const el=$('typed');let i=0;const iv=setInterval(()=>{el.textContent=ans.slice(0,++i);if(i>=ans.length)clearInterval(iv);},9);
-}
-segWire('segScen','s',v=>{curS=+v;showChat();});
-segWire('segMode','m',v=>{curM=v;showChat();});
-showChat();
-
-/* ظهور الأقسام */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:0.06});
-document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
-
 /* ===== اسأل القاعدة ===== */
 $('btnAsk').onclick=async()=>{
   const q=$('askInput').value.trim(); if(!q) return;
