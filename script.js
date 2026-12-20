@@ -123,3 +123,7 @@ $('btnAsk').onclick=async()=>{
   }catch(e){ box.textContent='القاعدة غير متصلة الآن. شغّل الموقع على خادم PHP مع SQL Server.'; }
 };
 $('askInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('btnAsk').click();});
+
+/* إظهار الأقسام عند التمرير إليها */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
